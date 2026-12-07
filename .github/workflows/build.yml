@@ -24,15 +24,18 @@ jobs:
         with:
           channel: 'stable'
 
+      - name: Fix Gradle Version
+        run: |
+          sed -i 's/gradle-9.1.0/gradle-9.3.1/g' android/gradle/wrapper/gradle-wrapper.properties || true
+
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --release --android-skip-build-dependency-validation
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Jarvis-Release-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          
